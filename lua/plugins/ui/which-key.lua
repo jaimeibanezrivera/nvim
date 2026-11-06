@@ -7,7 +7,7 @@ return {
     spec = {
       { "<leader>b", group = "browse (fzf)" },
       { "<leader>c", group = "code" },
-      { "<leader>d", group = "diffview" },
+      { "<leader>d", group = "debug / diffview" },
       { "<leader>g", group = "git" },
       { "<leader>l", group = "lazygit / light mode" },
       { "<leader>r", group = "rust / rename" },

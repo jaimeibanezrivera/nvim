@@ -15,6 +15,7 @@ return {
 						map("<leader>rl", { "runnables", bang = true }, "Rust: rerun last")
 						map("<leader>ra", "runnables", "Rust: pick runnable")
 						map("<leader>rt", "testables", "Rust: pick test")
+						map("<leader>rD", "debug", "Rust: debug test/main under cursor")
 						map("<leader>re", "explainError", "Rust: explain error")
 						map("<leader>rd", "renderDiagnostic", "Rust: full diagnostic")
 						map("<leader>rm", "expandMacro", "Rust: expand macro")
