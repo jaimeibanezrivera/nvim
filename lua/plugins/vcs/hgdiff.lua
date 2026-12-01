@@ -4,7 +4,7 @@ return {
   cmd = "HgDiff",
   keys = {
     {
-      "<leader>hv",
+      "<leader>hd",
       function()
         require("hgdiff").toggle()
       end,
