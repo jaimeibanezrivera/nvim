@@ -5,8 +5,8 @@ return{
       options = {
         theme = 'auto',
         disabled_filetypes = {
-          -- hgview draws its own winbar titles instead of a statusline.
-          statusline = { 'hgview-files', 'hgview-log', 'hgview-diff' },
+          -- lazyhg draws its own winbar titles instead of a statusline.
+          statusline = { 'lazyhg-files', 'lazyhg-log', 'lazyhg-diff' },
         },
       }
     })
