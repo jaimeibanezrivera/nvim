@@ -6,7 +6,7 @@ return {
     {
       "<leader>hv",
       function()
-        require("hgview").open()
+        require("hgview").toggle()
       end,
       desc = "Mercurial view (hgview)",
     },
