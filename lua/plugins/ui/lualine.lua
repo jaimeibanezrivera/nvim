@@ -5,8 +5,8 @@ return{
       options = {
         theme = 'auto',
         disabled_filetypes = {
-          -- hgdiff draws its own winbar titles instead of a statusline.
-          statusline = { 'hgdiff-files', 'hgdiff-log', 'hgdiff-diff', 'hgdiff-message' },
+          -- hg-diff draws its own winbar titles instead of a statusline.
+          statusline = { 'hg-diff-files', 'hg-diff-log', 'hg-diff-diff', 'hg-diff-message' },
         },
       }
     })
