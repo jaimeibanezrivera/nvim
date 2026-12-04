@@ -4,6 +4,7 @@ return {
     cond = vim.fn.executable('hg') == 1,
     config = function()
         require('hgsigns').setup({
+            current_line_blame = true,
             signs = {
                 add          = { text = '│' },
                 change       = { text = '│' },
