@@ -3,6 +3,7 @@ return {
 	dependencies = { "nvim-tree/nvim-web-devicons" },
 	config = function()
 		local fzf = require("fzf-lua")
+		local has_rg = vim.fn.executable("rg") == 1
 
 		fzf.setup({
 			winopts = function()
@@ -25,7 +26,8 @@ return {
 					}
 				end
 			end,
-			files = {
+			-- Only use the custom rg setup where rg exists; otherwise fzf-lua falls back to fd/find/grep.
+			files = has_rg and {
 				-- Keep VCS metadata and language-server indexes out everywhere.
 				-- Project-specific build artifacts belong in a repo-local .ignore.
 				-- rg enumerates this repository roughly 10x faster than fd.
@@ -33,11 +35,11 @@ return {
 					.. "--glob '!.git/**' --glob '!.hg/**' --glob '!.cache/**'",
 				hidden = false,
 				no_ignore = false,
-			},
-			grep = {
+			} or nil,
+			grep = has_rg and {
 				rg_opts = "--column --line-number --no-heading --color=always --smart-case "
 					.. "--max-columns=4096 --glob '!.git/**' --glob '!.hg/**' --glob '!.cache/**' -e",
-			},
+			} or nil,
 		})
 
 		local function scoped_picker_opts()
