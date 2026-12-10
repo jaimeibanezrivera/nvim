@@ -9,7 +9,7 @@ return {
   config = function()
     require("neo-tree").setup({
       window = {
-        width = auto,
+        width = math.floor(vim.o.columns * 0.3),
         win_options = {
           signcolumn = "auto",
         },
