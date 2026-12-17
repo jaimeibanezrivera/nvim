@@ -3,6 +3,12 @@
 -- ============================================================================
 vim.g.mapleader = " " -- Set leader key first, before any mappings
 
+-- This config uses vim.lsp.config and the treesitter main branch (Neovim 0.11+).
+if vim.fn.has("nvim-0.11") == 0 then
+	vim.api.nvim_echo({ { "This config needs Neovim 0.11 or newer.", "ErrorMsg" } }, true, {})
+	return
+end
+
 -- Indentation
 vim.opt.expandtab = true
 vim.opt.tabstop = 4

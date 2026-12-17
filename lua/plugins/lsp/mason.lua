@@ -5,6 +5,8 @@ return {
 		"neovim/nvim-lspconfig",
 	},
 	config = function()
-        require("mason").setup()
+		require("mason").setup()
+		-- Installs missing servers/formatters after startup (see lua/bootstrap/init.lua)
+		require("bootstrap").setup()
 	end,
 }

@@ -1,11 +1,24 @@
 return {
+	-- Fallback fzf binary for machines that don't have one on PATH.
+	-- Never loaded as a plugin; lazy.nvim only clones it and runs the build.
+	{ "junegunn/fzf", lazy = true, build = "./install --bin" },
+	{
 	"ibhagwan/fzf-lua",
 	dependencies = { "nvim-tree/nvim-web-devicons" },
 	config = function()
 		local fzf = require("fzf-lua")
 		local has_rg = vim.fn.executable("rg") == 1
 
+		local fzf_bin
+		if vim.fn.executable("fzf") == 0 then
+			local bundled = vim.fn.stdpath("data") .. "/lazy/fzf/bin/fzf"
+			if vim.fn.executable(bundled) == 1 then
+				fzf_bin = bundled
+			end
+		end
+
 		fzf.setup({
+			fzf_bin = fzf_bin,
 			winopts = function()
 				local width = vim.o.columns
 				local height = vim.o.lines
@@ -80,9 +93,11 @@ return {
 		end
 
 		vim.keymap.set("n", "<leader>bf", browse_files, { desc = "Browse Files (alt-a toggles repo scope)" })
+		vim.keymap.set("n", "<leader>bF", fzf.files, { desc = "Browse Files (unscoped)" })
 		vim.keymap.set("n", "<leader>bt", function()
 			fzf.live_grep(scoped_picker_opts())
 		end, { desc = "Browse Text (alt-a toggles repo scope)" })
+		vim.keymap.set("n", "<leader>bT", fzf.live_grep, { desc = "Browse Text (unscoped)" })
 		vim.keymap.set("n", "<leader>bw", function()
 			fzf.grep_cword(scoped_picker_opts())
 		end, { desc = "Browse Word (alt-a toggles repo scope)" })
@@ -106,4 +121,5 @@ return {
 			})
 		end, { desc = "Browse Colorschemes" })
 	end,
+	},
 }

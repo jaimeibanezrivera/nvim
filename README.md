@@ -17,6 +17,17 @@ lazy-lock.json        -- pinned plugin versions
 
 Lazy.nvim does not read subfolders on its own, so `init.lua` lists each group in its `setup` call. A new group folder needs a matching `{ import = "plugins.<group>" }` entry there.
 
+## New machine setup
+
+Needs Neovim 0.11+, `git`, a C compiler, `curl` and `unzip`. Everything else installs itself:
+
+- Plugins: lazy.nvim bootstraps and installs them on first start.
+- Language servers, formatters and the tree-sitter CLI: `lua/bootstrap/init.lua` installs missing ones through Mason after startup. Tools already on `PATH` are skipped. Run `:BootstrapTools` to retry.
+- Treesitter parsers: installed once the tree-sitter CLI is available.
+- `fzf`: built from `junegunn/fzf` when there is no system one.
+
+`:checkhealth bootstrap` lists what is still missing. To add a tool, add a line to `M.tools` in `lua/bootstrap/init.lua`.
+
 ## Local vs remote
 
 Clipboard behavior depends on the `NVIM_REMOTE` environment variable.
