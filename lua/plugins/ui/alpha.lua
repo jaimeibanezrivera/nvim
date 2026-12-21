@@ -10,10 +10,6 @@ return {
       return vim.fn.nr2char(code)
     end
 
-    local function trim(s)
-      return (s:gsub("%s+$", ""))
-    end
-
     ---------------------------------------------------------------------------
     -- Header with a colour gradient
     ---------------------------------------------------------------------------
@@ -79,88 +75,27 @@ return {
     }
 
     ---------------------------------------------------------------------------
-    -- Repo status (Mercurial branch + topic, falls back to git)
-    ---------------------------------------------------------------------------
-    -- Returns the status text and a highlight group, or nil outside a repo.
-    local function repo_status()
-      local kind, parts, changed
-
-      vim.fn.system("hg root 2>/dev/null")
-      if vim.v.shell_error == 0 then
-        kind = "☿"
-        local branch = trim(vim.fn.system("hg branch 2>/dev/null"))
-        local topic = trim(vim.fn.system("hg log -r . -T '{topic}' 2>/dev/null"))
-        parts = { icon(0xe0a0) .. " " .. branch }
-        if topic ~= "" then
-          table.insert(parts, icon(0xf02b) .. " " .. topic)
-        end
-        changed = #vim.fn.systemlist("hg status")
-      else
-        local branch = trim(vim.fn.system("git branch --show-current 2>/dev/null"))
-        if branch == "" then
-          return nil
-        end
-        kind = icon(0xf1d3)
-        parts = { icon(0xe0a0) .. " " .. branch }
-        changed = #vim.fn.systemlist("git status --porcelain")
-      end
-
-      if changed == 0 then
-        table.insert(parts, icon(0xf00c) .. " clean")
-      else
-        table.insert(parts, icon(0xf040) .. " " .. changed .. " changed")
-      end
-
-      local text = kind .. "  " .. table.concat(parts, "  │  ")
-      return text, (changed == 0 and "String" or "WarningMsg")
-    end
-
-    ---------------------------------------------------------------------------
     -- Layout
     ---------------------------------------------------------------------------
-    -- Three blocks: logo, menu and repo status.
-    -- The free space in the window is split evenly between them.
-    local status, status_hl = repo_status()
-    local status_block
-    if status then
-      status_block = {
-        type = "text",
-        val = { string.rep("─", vim.fn.strdisplaywidth(status)), status },
-        opts = { position = "center", hl = status_hl },
-      }
-    end
+    -- The menu position is computed as if the gap were centered_gap; the extra
+    -- gap is taken from the top padding, so only the logo moves up.
+    local centered_gap = 3
+    local logo_menu_gap = 7
 
-    local blocks = 2 + (status_block and 1 or 0)
-
-    local function gap()
+    local function top_padding()
       local content = #dashboard.section.header.val
+        + centered_gap
         + #dashboard.section.buttons.val * 2 -- each button has a blank line after it
-        + (status_block and #status_block.val or 0)
-      -- one gap above every block, plus one spare line at the bottom
-      local free = vim.api.nvim_win_get_height(0) - content - 1
-      return math.max(1, math.floor(free / blocks))
-    end
-
-    local function space(less)
-      return {
-        type = "padding",
-        val = function()
-          return math.max(0, gap() - (less or 0))
-        end,
-      }
+      local free = vim.api.nvim_win_get_height(0) - content
+      return math.max(1, math.floor(free / 2) - (logo_menu_gap - centered_gap))
     end
 
     dashboard.opts.layout = {
-      space(),
+      { type = "padding", val = top_padding },
       dashboard.section.header,
-      space(),
+      { type = "padding", val = logo_menu_gap },
       dashboard.section.buttons,
     }
-    if status_block then
-      -- the last button already adds a blank line below itself, hence space(1)
-      table.insert(dashboard.opts.layout, space(1))
-      table.insert(dashboard.opts.layout, status_block)
-    end
 
     -- Send config to alpha
     alpha.setup(dashboard.opts)
