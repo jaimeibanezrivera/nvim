@@ -1,9 +1,12 @@
 return {
   {
-    "hrsh7th/cmp-nvim-lsp"
+    -- Loaded by nvim-lspconfig (lsp-config.lua) for its capabilities.
+    "hrsh7th/cmp-nvim-lsp",
+    lazy = true,
   },
   {
     "L3MON4D3/LuaSnip",
+    lazy = true,
     dependencies = {
       "saadparwaiz1/cmp_luasnip",
       "rafamadriz/friendly-snippets",
@@ -11,7 +14,10 @@ return {
   },
   {
     "hrsh7th/nvim-cmp",
+    event = "InsertEnter",
     dependencies = {
+      "L3MON4D3/LuaSnip",
+      "hrsh7th/cmp-nvim-lsp",
       "hrsh7th/cmp-buffer",
       "hrsh7th/cmp-path",
       "hrsh7th/cmp-nvim-lsp-signature-help",
