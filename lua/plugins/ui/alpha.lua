@@ -79,11 +79,6 @@ return {
     }
 
     ---------------------------------------------------------------------------
-    -- Footer
-    ---------------------------------------------------------------------------
-    dashboard.section.footer.val = { "Hi Jaumas, welcome to Neovim!" }
-
-    ---------------------------------------------------------------------------
     -- Repo status (Mercurial branch + topic, falls back to git)
     ---------------------------------------------------------------------------
     -- Returns the status text and a highlight group, or nil outside a repo.
@@ -123,7 +118,7 @@ return {
     ---------------------------------------------------------------------------
     -- Layout
     ---------------------------------------------------------------------------
-    -- Four blocks: logo, menu, welcome text and repo status.
+    -- Three blocks: logo, menu and repo status.
     -- The free space in the window is split evenly between them.
     local status, status_hl = repo_status()
     local status_block
@@ -135,12 +130,11 @@ return {
       }
     end
 
-    local blocks = 3 + (status_block and 1 or 0)
+    local blocks = 2 + (status_block and 1 or 0)
 
     local function gap()
       local content = #dashboard.section.header.val
         + #dashboard.section.buttons.val * 2 -- each button has a blank line after it
-        + #dashboard.section.footer.val
         + (status_block and #status_block.val or 0)
       -- one gap above every block, plus one spare line at the bottom
       local free = vim.api.nvim_win_get_height(0) - content - 1
@@ -161,18 +155,15 @@ return {
       dashboard.section.header,
       space(),
       dashboard.section.buttons,
-      space(1), -- the last button already adds a blank line below itself
-      dashboard.section.footer,
     }
     if status_block then
-      table.insert(dashboard.opts.layout, space())
+      -- the last button already adds a blank line below itself, hence space(1)
+      table.insert(dashboard.opts.layout, space(1))
       table.insert(dashboard.opts.layout, status_block)
     end
 
     -- Send config to alpha
     alpha.setup(dashboard.opts)
-    -- Random ASCII art on both sides when the window is big enough
-    require("dashart").setup()
     -- Disable folding on alpha buffer
     vim.cmd([[autocmd FileType alpha setlocal nofoldenable]])
   end,
