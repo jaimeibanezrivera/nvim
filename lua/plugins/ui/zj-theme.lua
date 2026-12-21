@@ -99,6 +99,8 @@ return {
                 terafox = "terafox",
                 dawnfox = "dawnfox",
                 ["kanagawa-dragon"] = "kanagawa-dragon",
+                ["kanagawa-wave"] = "kanagawa",
+                ["kanagawa-lotus"] = "kanagawa-lotus",
             },
         }
 
@@ -123,6 +125,34 @@ return {
         vim.api.nvim_create_autocmd("ColorScheme", {
             group = group,
             callback = send_alacritty_theme,
+        })
+
+        -- kanagawa reports colors_name "kanagawa" for every variant, so
+        -- zj-theme's own sync picks the wrong zellij theme. Re-apply using
+        -- the requested name. Registered after setup(), so it runs after
+        -- zj-theme's hooks and wins.
+        -- kanagawa.load() records the variant in _CURRENT_THEME ("wave",
+        -- "dragon", "lotus") before setting colors_name, so this doesn't
+        -- depend on ColorSchemePre firing.
+        local function apply_zellij_variant()
+            local kanagawa = package.loaded["kanagawa"]
+            local variant = kanagawa and kanagawa._CURRENT_THEME
+            if vim.g.colors_name ~= "kanagawa" or not variant then
+                return
+            end
+            local name = "kanagawa-" .. variant
+            if require("zj-theme.config").options.mappings[name] then
+                require("zj-theme.sync").apply(name)
+            end
+        end
+        vim.api.nvim_create_autocmd("ColorScheme", {
+            group = group,
+            callback = apply_zellij_variant,
+        })
+        vim.api.nvim_create_autocmd("VimEnter", {
+            group = group,
+            once = true,
+            callback = apply_zellij_variant,
         })
     end,
 }
