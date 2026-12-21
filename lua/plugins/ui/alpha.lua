@@ -171,6 +171,8 @@ return {
 
     -- Send config to alpha
     alpha.setup(dashboard.opts)
+    -- Random ASCII art on both sides when the window is big enough
+    require("dashart").setup()
     -- Disable folding on alpha buffer
     vim.cmd([[autocmd FileType alpha setlocal nofoldenable]])
   end,
